@@ -1,30 +1,51 @@
 
 print('\n\t<<<<<...CALCULATOR...>>>>>')
 print('\t--------------------------\n')
+
 import re
 
 # Define Functions
-def add(num_1 , num_2):
+def add():
+    num_1 = float(input('Enter first number for addition: '))
+    num_2 = float(input('Enter second number for addition: '))
     add1 = num_1 + num_2
     print(f'Result: {add1}')
-def subtract(num_1 , num_2):
+
+def subtract():
+    num_1 = float(input('Enter first number for subtraction: '))
+    num_2 = float(input('Enter second number for subtraction: '))
     sub1 = num_1 - num_2
     print(f'Result: {sub1}')
-def multiple(num_1 , num_2):
-    mul1 = num_1 * num_2
-    print(f'Result: {mul1}')
-def divide(num_1 , num_2):
-    div1 = num_1 / num_2
-    print(f'Result: {div1}')
-def floor_division(num_1 , num_2):
+
+def floor_division():
+    num_1 = float(input('Enter first number for floor-division: '))
+    num_2 = float(input('Enter second number for floor-division: '))
     divf1 = num_1 // num_2
     print(f'Result: {divf1}')
-def power(num_1 , num_2):
-    pow1 = num_1 ** num_2
+
+def divide():
+    num_1 = float(input('Enter first number for division: '))
+    num_2 = float(input('Enter second number for division: '))
+    div1 = num_1 / num_2
+    print(f'Result: {div1}')
+
+def multiple():
+    num_1 = float(input('Enter first number for multiplication: '))
+    num_2 = float(input('Enter second number for multiplication: '))
+    mul1 = num_1 * num_2
+    print(f'Result: {mul1}')
+
+def square():
+    num_1 = float(input('Enter number for square: '))
+    pow1 = num_1 ** 2
     print(f'Result: {pow1}')
-def modulus(num_1 , num_2):
+
+def modulus():
+    num_1 = float(input('Enter first number for modulus: '))
+    num_2 = float(input('Enter second number for modulus: '))
     mod1 = num_1 % num_2
     print(f'Result: {mod1}')
+
 def expression():
     user_expression = input('Enter the Expression: ')
     pattern = r'^[\d\s\+\-\*/%\.()\{\}]*$'
@@ -32,54 +53,70 @@ def expression():
         print(eval(user_expression))
     else:
         print('Only use maths operators and numbers')
-def tabuler(num):
+
+def tabuler():
+    num = int(input('Enter the number of table: '))
     print(f'\n\t\tTable Of {num}')
     print(f'\t\t----------')
     for number in range(1 , 11):
         table_pattern = f'{num} X {number} = {num * number}'
         print(table_pattern)
+
+def cubic():
+    num = float(input('Enter number for cube: '))
+    cubic1 = num ** 3
+    print(f'Result: {cubic1}')
+
+def factorial(num):
+    if num == 0 or num == 1:
+        return 1
+    else:
+        return num * factorial(num - 1)
+
+def fibonacci(num1):
+    if num1 == 0:
+        return 0
+    elif num1 == 1:
+        return 1
+    else:
+        return fibonacci(num1 - 1)  + fibonacci(num1 - 2)
+
 while True:
 
     try:
         user = input('What you want to do: ').lower().strip()
 
         if user in ['+' , 'add' , 'addition' , 'sum' , 'plus' , 'combine' , 'increase' , 'total']:
-            num_1 = float(input('Enter the first number: '))
-            num_2 = float(input('Enter the second number: '))
-            add(num_1 , num_2)
+            add()
         elif user in ['-' , 'sub' , 'subtract' , 'subtraction' , 'minus' , 'difference' , 'remove' , 'deduct']:
-            num_1 = float(input('Enter the first number: '))
-            num_2 = float(input('Enter the second number: '))
-            subtract(num_1 , num_2)
+            subtract()
         elif user in ['*' , 'x' , 'X' , 'mul' , 'multiply' , 'multiplication' , 'product' , 'times']:
-            num_1 = float(input('Enter the first number: '))
-            num_2 = float(input('Enter the second number: '))
-            multiple(num_1 , num_2)
+            multiple()
         elif user in ['/' , 'div' , 'divide' , 'division' , 'quotient']:
-            num_1 = float(input('Enter the first number: '))
-            num_2 = float(input('Enter the second number: '))
-            divide(num_1 , num_2)
-        elif user in ['**' , '^' , 'pow' , 'power' , 'exponent' , 'exp' , 'exponentiation']:
-            num_1 = float(input('Enter the first number: '))
-            num_2 = float(input('Enter the second number: '))
-            power(num_1 , num_2)
+            divide()
+        elif user in ['**' , '^' , 'pow' , 'power' , 'exponent' , 'exp' , 'exponentiation' , 'square']:
+            square()
         elif user in ['//' , 'floor' , 'floordiv' , 'floordivide' , 'intdiv' , 'integer division' , 'intdivison'] :
-            num_1 = float(input('Enter the first number: '))
-            num_2 = float(input('Enter the second number: '))
-            floor_division(num_1 , num_2)
+            floor_division()
         elif user in ['table' , 'tabuler' , 't' , 'tables']:
-            tabuler(int(input('Enter the number of table: ')))
+            tabuler()
         elif user in ['%' , 'mod' , 'modulo' , 'modulus' , 'remainder']:
-            num_1 = float(input('Enter the first number: '))
-            num_2 = float(input('Enter the second number: '))
-            modulus(num_1 , num_2)
+            modulus()
+        elif user in ['cube' , 'cubic']:
+            cubic()
+        elif user in ['factorial' , 'factorial number' , 'fac']:
+            num = int(input('Enter number for factorial: '))
+            print(f'Result: {factorial(num)}')
+        elif user in ['fib' , 'fibo' , 'fibonacci' , 'fibonacci sequence']:
+            num1 = int(input('Enter number for fibonacci: '))
+            print(f'Result: {fibonacci(num1)}')
         elif user in ['exit' , 'quit' , 'q' , 'close' , 'stop'   , 'end' , 'bye' , 'leave' , 'break'] :
             print('Program is Completed...')
             break
         elif user in ['expression' , 'expr' , 'calc' , 'calculate' , 'evaluate' , 'eval' , 'math' , 'formula' , 'equation' , 'full' , 'complex' , 'advanced'] :
             expression()
         elif user in ['help' , 'h' , '?' , 'info' , 'about' , 'instruction' , 'manual' , 'howto' , 'guide' , 'usage']:
-           print('\t\tWELCOME TO CALCU!')
+           print('\t\tWELCOME TO CALC!')
            print('\t\t-----------------')
            print('''
 Here's How Can You Use Me:
