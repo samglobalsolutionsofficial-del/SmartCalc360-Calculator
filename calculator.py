@@ -5,47 +5,56 @@ print('\t--------------------------\n')
 import re
 
 # Define Functions
+
+# Add function to add two numbers
 def add():
     num_1 = float(input('Enter first number for addition: '))
     num_2 = float(input('Enter second number for addition: '))
     add1 = num_1 + num_2
     print(f'Result: {add1}')
 
+# Subtract function to subtract two numbers
 def subtract():
     num_1 = float(input('Enter first number for subtraction: '))
     num_2 = float(input('Enter second number for subtraction: '))
     sub1 = num_1 - num_2
     print(f'Result: {sub1}')
 
+# Floor-Division function to divide two numbers without decimal points
 def floor_division():
     num_1 = float(input('Enter first number for floor-division: '))
     num_2 = float(input('Enter second number for floor-division: '))
     divf1 = num_1 // num_2
     print(f'Result: {divf1}')
 
+# Divide function to divide two numbers
 def divide():
     num_1 = float(input('Enter first number for division: '))
     num_2 = float(input('Enter second number for division: '))
     div1 = num_1 / num_2
     print(f'Result: {div1}')
 
+# multiply function to multiply two numbers
 def multiple():
     num_1 = float(input('Enter first number for multiplication: '))
     num_2 = float(input('Enter second number for multiplication: '))
     mul1 = num_1 * num_2
     print(f'Result: {mul1}')
 
+# square function to give the square of given number
 def square():
     num_1 = float(input('Enter number for square: '))
     pow1 = num_1 ** 2
     print(f'Result: {pow1}')
 
+# modulus function to give the reminder of two numbers
 def modulus():
     num_1 = float(input('Enter first number for modulus: '))
     num_2 = float(input('Enter second number for modulus: '))
     mod1 = num_1 % num_2
     print(f'Result: {mod1}')
 
+# expression function which takes multiple numbers and operators for calculation
 def expression():
     user_expression = input('Enter the Expression: ')
     pattern = r'^[\d\s\+\-\*/%\.()\{\}]*$'
@@ -54,6 +63,7 @@ def expression():
     else:
         print('Only use maths operators and numbers')
 
+# tabuler function which create a given number table
 def tabuler():
     num = int(input('Enter the number of table: '))
     print(f'\n\t\tTable Of {num}')
@@ -62,17 +72,20 @@ def tabuler():
         table_pattern = f'{num} X {number} = {num * number}'
         print(table_pattern)
 
+# cubic function to give the cube of given number
 def cubic():
     num = float(input('Enter number for cube: '))
     cubic1 = num ** 3
     print(f'Result: {cubic1}')
 
+# factorial function to give the factorial number of given number
 def factorial(num):
     if num == 0 or num == 1:
         return 1
     else:
         return num * factorial(num - 1)
 
+# fibonacci function to give the fibonacci number of given number
 def fibonacci(num1):
     if num1 == 0:
         return 0
@@ -81,6 +94,7 @@ def fibonacci(num1):
     else:
         return fibonacci(num1 - 1)  + fibonacci(num1 - 2)
 
+# repeat the logic
 while True:
 
     try:
@@ -139,6 +153,8 @@ VERSION 1.0
            \nHAPPY CALCULATING!''')
         else:
             print('Invalid Input!')
+
+    # handle exceptions
     except Exception as error1 :
         print(f'Error: {str(error1)}')
     print('\nNext...')
