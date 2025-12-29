@@ -19,6 +19,7 @@ def add():
     num_1 = float(input('Enter first number for addition: '))
     num_2 = float(input('Enter second number for addition: '))
     add1 = num_1 + num_2
+    print(f'{num_1} + {num_2}')
     print(f'Result: {add1}')
 
 # Subtract function to subtract two numbers
@@ -26,6 +27,7 @@ def subtract():
     num_1 = float(input('Enter first number for subtraction: '))
     num_2 = float(input('Enter second number for subtraction: '))
     sub1 = num_1 - num_2
+    print(f'{num_1} - {num_2}')
     print(f'Result: {sub1}')
 
 # Floor-Division function to divide two numbers without decimal points
@@ -33,6 +35,7 @@ def floor_division():
     num_1 = float(input('Enter first number for floor-division: '))
     num_2 = float(input('Enter second number for floor-division: '))
     divf1 = num_1 // num_2
+    print(f'{num_1} // {num_2}')
     print(f'Result: {divf1}')
 
 # Divide function to divide two numbers
@@ -40,6 +43,7 @@ def divide():
     num_1 = float(input('Enter first number for division: '))
     num_2 = float(input('Enter second number for division: '))
     div1 = num_1 / num_2
+    print(f'{num_1} / {num_2}')
     print(f'Result: {div1}')
 
 # multiply function to multiply two numbers
@@ -47,12 +51,14 @@ def multiple():
     num_1 = float(input('Enter first number for multiplication: '))
     num_2 = float(input('Enter second number for multiplication: '))
     mul1 = num_1 * num_2
+    print(f'{num_1} * {num_2}')
     print(f'Result: {mul1}')
 
 # square function to give the square of given number
 def square():
     num_1 = float(input('Enter number for square: '))
     pow1 = num_1 ** 2
+    print(f'{num_1} ** 2')
     print(f'Result: {pow1}')
 
 # modulus function to give the reminder of two numbers
@@ -60,6 +66,7 @@ def modulus():
     num_1 = float(input('Enter first number for modulus: '))
     num_2 = float(input('Enter second number for modulus: '))
     mod1 = num_1 % num_2
+    print(f'{num_1} % {num_2}')
     print(f'Result: {mod1}')
 
 # expression function which takes multiple numbers and operators for calculation
@@ -67,8 +74,10 @@ def expression():
     user_expression = input('Enter the Expression: ')
     pattern = r'^[\d\s\+\-\*/%\.()\{\}]*$'
     if re.fullmatch(pattern , user_expression):
+        print(f'{user_expression}')
         print(eval(user_expression))
     else:
+        print(f'{user_expression}')
         print('Only use maths operators and numbers')
 
 # tabular function which create a given number table
@@ -84,6 +93,7 @@ def tabular():
 def cubic():
     num = float(input('Enter number for cube: '))
     cubic1 = num ** 3
+    print(f'{num} ** 3')
     print(f'Result: {cubic1}')
 
 # factorial function to give the factorial number of given number
@@ -124,9 +134,11 @@ try:
         cubic()
     elif args.Commands in ['factorial' , 'factorial number' , 'fac']:
         num = int(input('Enter number for factorial: '))
+        print(f'factorial of {num}')
         print(f'Result: {factorial(num)}')
     elif args.Commands in ['fib' , 'fibo' , 'fibonacci' , 'fibonacci sequence']:
         num1 = int(input('Enter number for fibonacci: '))
+        print(f'fibonacci of {num1}')
         print(f'Result: {fibonacci(num1)}')
     elif args.Commands in ['expression' , 'expr' , 'calc' , 'calculate' , 'evaluate' , 'eval' , 'math' , 'formula' , 'equation' , 'full' , 'complex' , 'advanced'] :
         expression()
