@@ -3,7 +3,15 @@ print('\n\t<<<<<...CALCULATOR...>>>>>')
 print('\t--------------------------\n')
 
 import re
+import argparse
 
+# Convert the program into the real world CLI tool
+parser = argparse.ArgumentParser('Calculator-App')
+parser.add_argument('Commands' , choices=['add' , 'subtract' , 'floor division' , 'division' ,
+                                          'multiply' , 'square' , 'modulus' , 'expression' , 'table' ,
+                                          'factorial' , 'fibonacci' , 'cubic' , 'help'],
+                    help='Available Commands')
+args = parser.parse_args()
 # Define Functions
 
 # Add function to add two numbers
@@ -63,8 +71,8 @@ def expression():
     else:
         print('Only use maths operators and numbers')
 
-# tabuler function which create a given number table
-def tabuler():
+# tabular function which create a given number table
+def tabular():
     num = int(input('Enter the number of table: '))
     print(f'\n\t\tTable Of {num}')
     print(f'\t\t----------')
@@ -94,45 +102,38 @@ def fibonacci(num1):
     else:
         return fibonacci(num1 - 1)  + fibonacci(num1 - 2)
 
-# repeat the logic
-while True:
+try:
 
-    try:
-        user = input('What you want to do: ').lower().strip()
-
-        if user in ['+' , 'add' , 'addition' , 'sum' , 'plus' , 'combine' , 'increase' , 'total']:
-            add()
-        elif user in ['-' , 'sub' , 'subtract' , 'subtraction' , 'minus' , 'difference' , 'remove' , 'deduct']:
-            subtract()
-        elif user in ['*' , 'x' , 'X' , 'mul' , 'multiply' , 'multiplication' , 'product' , 'times']:
-            multiple()
-        elif user in ['/' , 'div' , 'divide' , 'division' , 'quotient']:
-            divide()
-        elif user in ['**' , '^' , 'pow' , 'power' , 'exponent' , 'exp' , 'exponentiation' , 'square']:
-            square()
-        elif user in ['//' , 'floor' , 'floordiv' , 'floordivide' , 'intdiv' , 'integer division' , 'intdivison'] :
-            floor_division()
-        elif user in ['table' , 'tabuler' , 't' , 'tables']:
-            tabuler()
-        elif user in ['%' , 'mod' , 'modulo' , 'modulus' , 'remainder']:
-            modulus()
-        elif user in ['cube' , 'cubic']:
-            cubic()
-        elif user in ['factorial' , 'factorial number' , 'fac']:
-            num = int(input('Enter number for factorial: '))
-            print(f'Result: {factorial(num)}')
-        elif user in ['fib' , 'fibo' , 'fibonacci' , 'fibonacci sequence']:
-            num1 = int(input('Enter number for fibonacci: '))
-            print(f'Result: {fibonacci(num1)}')
-        elif user in ['exit' , 'quit' , 'q' , 'close' , 'stop'   , 'end' , 'bye' , 'leave' , 'break'] :
-            print('Program is Completed...')
-            break
-        elif user in ['expression' , 'expr' , 'calc' , 'calculate' , 'evaluate' , 'eval' , 'math' , 'formula' , 'equation' , 'full' , 'complex' , 'advanced'] :
-            expression()
-        elif user in ['help' , 'h' , '?' , 'info' , 'about' , 'instruction' , 'manual' , 'howto' , 'guide' , 'usage']:
-           print('\t\tWELCOME TO CALC!')
-           print('\t\t-----------------')
-           print('''
+    if args.Commands in ['+' , 'add' , 'addition' , 'sum' , 'plus' , 'combine' , 'increase' , 'total']:
+        add()
+    elif args.Commands in ['-' , 'sub' , 'subtract' , 'subtraction' , 'minus' , 'difference' , 'remove' , 'deduct']:
+        subtract()
+    elif args.Commands in ['*' , 'x' , 'X' , 'mul' , 'multiply' , 'multiplication' , 'product' , 'times']:
+        multiple()
+    elif args.Commands in ['/' , 'div' , 'divide' , 'division' , 'quotient']:
+        divide()
+    elif args.Commands in ['**' , '^' , 'pow' , 'power' , 'exponent' , 'exp' , 'exponentiation' , 'square']:
+        square()
+    elif args.Commands in ['//' , 'floor' , 'floordiv' , 'floor division' , 'intdiv' , 'integer division' , 'intdivison'] :
+        floor_division()
+    elif args.Commands in ['table' , 'tabular' , 't' , 'tables']:
+        tabular()
+    elif args.Commands in ['%' , 'mod' , 'modulo' , 'modulus' , 'remainder']:
+        modulus()
+    elif args.Commands in ['cube' , 'cubic']:
+        cubic()
+    elif args.Commands in ['factorial' , 'factorial number' , 'fac']:
+        num = int(input('Enter number for factorial: '))
+        print(f'Result: {factorial(num)}')
+    elif args.Commands in ['fib' , 'fibo' , 'fibonacci' , 'fibonacci sequence']:
+        num1 = int(input('Enter number for fibonacci: '))
+        print(f'Result: {fibonacci(num1)}')
+    elif args.Commands in ['expression' , 'expr' , 'calc' , 'calculate' , 'evaluate' , 'eval' , 'math' , 'formula' , 'equation' , 'full' , 'complex' , 'advanced'] :
+        expression()
+    elif args.Commands in ['help' , 'h' , '?' , 'info' , 'about' , 'instruction' , 'manual' , 'howto' , 'guide' , 'usage']:
+        print('\t\tWELCOME TO CALC!')
+        print('\t\t-----------------')
+        print('''
 Here's How Can You Use Me:
 1 ---> Choose An Operation by typing a symbol 
 like + or a word like add to add numbers.
@@ -151,13 +152,13 @@ Author: Sameer Khan
 Email: SamGlobalSolutions.official@gmail.com
 VERSION 1.0
            \nHAPPY CALCULATING!''')
-        else:
-            print('Invalid Input!')
+    else:
+        print('Invalid Input!')
 
     # handle exceptions
-    except Exception as error1 :
-        print(f'Error: {str(error1)}')
-    print('\nNext...')
+except Exception as error1 :
+    print(f'Error: {str(error1)}')
+
 
 
 
